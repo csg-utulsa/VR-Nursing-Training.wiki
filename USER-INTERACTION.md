@@ -14,3 +14,5 @@ On VR, There are **2 interactors**: One for each hand. They instead search in a 
 **Using **an object can be one of two scenarios: 
 **Pushing a button** is a one-time interaction that can turn a machine on, trigger an event, make a request to the patient, or other similar things. 
 **Using a handheld tool**. These require the item to be **held** in your hand before the action can be performed. 
+
+![Control Layout](https://github.com/csg-utulsa/VR-Nursing-Training/blob/main/doc-imgs/conntrol-layout.png)
