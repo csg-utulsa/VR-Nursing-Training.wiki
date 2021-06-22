@@ -1,4 +1,4 @@
-<sub>_Prepared by Addison Stweart | Draft 1_</sub>
+c
 
 
 ## Procedure 
@@ -86,4 +86,11 @@ Click on patient to ask if they want to be informed of the side effects – High
 * If patient says yes, a box will appear for the player to type their response.  
 
 * If patient says no, move on to next step 
+
+
+<sub>_Prepared by Logo Patrick</sub>
+
+# Example Scenario
+
+![Example Scenario](https://github.com/csg-utulsa/VR-Nursing-Training/blob/main/doc-imgs/Example-Scenario.png)
 
