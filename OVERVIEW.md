@@ -1,3 +1,5 @@
+<sub>_Prepared by Logan Patrick_</sub>
+
 A VR Trainer for Medical Procedure Simulations. The simulation follows the same procedures of real simulations and their tasks while only requiring correct steps and coarse accuracy of movements. The simulation can analyze mistakes in step order or rough precision of their actions. 
 
 Intending to train the user in properly executing a true simulation, there is a focus on general step order and execution. 3D models are simpler and monitor a users’ rough movements as opposed to replacing simulations entirely. A session host can monitor and provide feedback or even respond to a player in real-time as they perform exercises. 
