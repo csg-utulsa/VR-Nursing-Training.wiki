@@ -1,0 +1,4 @@
+<sub>_Prepared by Logan Patrick_</sub>
+
+A report is printed or e-mailed at the completion or leaving of a scenario. The report contains information depending on what is provided by the Objective System. Each Objective node has a “Pass” or “Fail” text that is added to the report on generation, depending on how well the user did. 
+On failing a step, it could be used as an opportunity to create a dynamic take-home exercise to return to the instructor. For example, if a player failed task A, the report could state “This was a missed step. Write a sentence or two on what would be the proper course of action and return it the following week.”  The fewer mistakes, the less work to do, and this helps to reinforce what may need to be learned if any mistakes were made during the simulation. 
