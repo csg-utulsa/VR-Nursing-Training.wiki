@@ -4,7 +4,7 @@
 * [[TECHNICAL FOCUS]]
 * [[USER PROFILE]]
 * [[ENVIORMENT DESIGN]]
- * [[Medical Simulation]]
+  * [[Medical Simulation]]
 * [[USER INTERACTION]]
 * [[OBJECTIVE SYSTEM]]
 * [[USER FEEDBACK REPORT]]
