@@ -1,3 +1,5 @@
+<sub>_Prepared by Logan Patrick_</sub>
+
 * Accurate, simple and versatile tracking 
   * Virtual tool use is a requirement 
 
