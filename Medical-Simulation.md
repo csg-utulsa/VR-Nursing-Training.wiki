@@ -1,6 +1,3 @@
-c
-
-
 ## Procedure 
 
 * Represents a task that must be completed before they can move on 
