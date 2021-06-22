@@ -1,3 +1,5 @@
+<sub>_Prepared by Logan Patrick_</sub>
+
 On either Kb/M or VR, interacting with the world uses 1 (Keyboard/Mouse) or 2 (VR Hand controllers) “**Interactor**” objects. 
 
 An **Interactor** saves a point in space in front of the camera or in the users hand. That position is used to hold items when they are “held.” The **Interactor** objects are also responsible for triggering effects when items are “used,” for picking up objects when they are needed, or to trigger buttons or effects in the world. 
