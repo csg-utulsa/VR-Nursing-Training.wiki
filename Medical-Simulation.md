@@ -87,7 +87,7 @@ Click on patient to ask if they want to be informed of the side effects – High
 ---
 
 # Example Scenario
-<sub>_Prepared by Logo Patrick</sub>
+<sub>_Prepared by Logan Patrick</sub>
 
 ![Example Scenario](https://github.com/csg-utulsa/VR-Nursing-Training/blob/main/doc-imgs/Example-Scenario.png)
 
