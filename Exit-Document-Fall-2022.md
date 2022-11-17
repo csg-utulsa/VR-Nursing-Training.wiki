@@ -1,6 +1,9 @@
 ## Exit Document Fall 2022
 
 A list of tasks that still need to be done, for the Spring 2023 semester.
+* General polish
+* * Room textures
+* * Pretty-ify the feedback page
 
 * Medicine system retool
 * * Verify compatibility with existing medicine constructs
