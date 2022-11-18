@@ -68,6 +68,7 @@ A list of tasks that still need to be done, for the Spring 2023 semester.
 * * * Final touches
 * * GUI Art
 * * * Rough draft
+* * * Separate exports
 * * * Final touches/mockups
 * * GUI Socket framework/data structure
 * * * Ensure objects can be dragged by mouse
