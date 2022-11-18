@@ -2,17 +2,36 @@
 
 A list of tasks that still need to be done, for the Spring 2023 semester.
 * General polish
-* * Room textures
+* * Room textures (Wall, floor, etc)
+* * New crosshair graphic
 * * Pretty-ify the feedback page
+* * Place sharpie in the room at the start of the sim
+* * Water particles on sink instead of standing water
+* Lighting models / light baking
+* * (May not be possible) Pop up to select VR preference
+* Sound setting in main menu
+* Update credits board with new teammates
+
+* Models
+* * New cabinet/drawer models 
+* * New medcart model (With correct scaling and properly formed physics
+* * Soap dispenser model
+* * New sink model with functioning handle
+
+
+* Existing event system
+* * Liquid trigger calls checkMedicine for other medication types (Clean objectives)
 
 * Medicine system retool
 * * Verify compatibility with existing medicine constructs
+* * * New medicine doesn't work with the medcart
 * * Ability to administer to a patient
 
 * Tray to eject medicine from containers
 * * Tray model/graphic
 * * Trigger to sense medicine collisions/presence
-* * Reliable behavior to eject medicine in VR or 3D modes
+* * Reliable and easily understood behavior to eject medicine from containers in VR or 3D modes
+* * * Possible model/graphic to accommodate this
 
 * Speech system
 * * Retool to use a different interface
