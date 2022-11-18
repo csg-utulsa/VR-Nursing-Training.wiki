@@ -1,5 +1,12 @@
 ## Exit Document Fall 2022
 
+A goal to consider for the next semester is that we have smaller tasks with tighter deadlines; for instance, preparing a model, writing some base code or finalizing some changes every 2-3 days. This requires breaking down our goals and creating sub-tasks that are easily achievable.
+With this in mind, this list was created with the current known tasks for the next semester's team to take a hold on.
+
+
+
+
+
 A list of tasks that still need to be done, for the Spring 2023 semester.
 * General polish
 * * Room textures (Wall, floor, etc)
@@ -12,12 +19,20 @@ A list of tasks that still need to be done, for the Spring 2023 semester.
 * * Sound setting in main menu
 * * Update credits board with new teammates
 
+* Deliverable targets
+* * Polished VR interaction demo for nursing team to gather data with (Focus on the interactions of nursing students and the VR Interface, simply gathering medicine.)
+* * Future room planning and room blockouts
+
+* Far future tasks
+* * Menu list of missions to perform/choose from
+* * Ability to export final reports as they are generated to be sent to students 
+
 * Models
 * * New cabinet/drawer models 
 * * New medcart model (With correct scaling and properly formed physics
 * * Soap dispenser model
 * * New sink model with functioning handle
-
+* * Curtain for room 2
 
 * Existing event system
 * * Liquid trigger calls checkMedicine for other medication types (Clean objectives)
