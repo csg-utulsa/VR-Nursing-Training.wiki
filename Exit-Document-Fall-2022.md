@@ -7,10 +7,10 @@ A list of tasks that still need to be done, for the Spring 2023 semester.
 * * Pretty-ify the feedback page
 * * Place sharpie in the room at the start of the sim
 * * Water particles on sink instead of standing water
-* Lighting models / light baking
+* * Lighting models / light baking
 * * (May not be possible) Pop up to select VR preference
-* Sound setting in main menu
-* Update credits board with new teammates
+* * Sound setting in main menu
+* * Update credits board with new teammates
 
 * Models
 * * New cabinet/drawer models 
