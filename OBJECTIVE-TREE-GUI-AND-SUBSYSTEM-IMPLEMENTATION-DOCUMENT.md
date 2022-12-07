@@ -26,21 +26,30 @@ All data is stored as a discrete Scriptable Object that itself contains Scriptab
 Base class that all objective tree data extends from.
 Has:
 ObjectiveTree_RESULT struct // Allows parents to look at the result of a child in a node-agnostic way.
+
 int childNodes // How many children this node has (Sum all children childNodes recursively)
+
 int ChildrenComplete // How many children are considered 'complete'
+
 int ChildrenFailed // How many children are considered 'failed'
+
 List<String> Feedback // Lines of feedback from each node, in top to bottom order. Recursively populated by combining many lists.
 
 bool skippable = False; // If true, a failure/non-evaluation of this node does not mean a STEP block must wait for it.
+
 bool required = False; // If true, a STEP block must wait for this to succeed. Accompanied with a GUI flare to the left of it.
+
 List<AugmentAction> augmentActions; // A list of actions to perform on an augment and when.
 
 List<UnityEvent> OnSucceed; 
+
 List<UnityEvent> OnFail; // These lists run unity behaviors when states are evaluated to one of these states.
 
 Functions:
 ObjectiveTree_RESULT evaluate(); // Evaluate the state of itself, or it's children. Logic blocks perform their logic on their children. Variables return their result.
+
 void GUIRefresh(); // Run this when the state of the tree changes; causes internal lists to refresh and rebuild themselves.
+
 void Reset(); // Set self and all children to Unevaluated. Used during start or end of sim.
 
 
@@ -51,14 +60,18 @@ void Reset(); // Set self and all children to Unevaluated. Used during start or 
 A plain socket for holding a ObjGui Socketable. Socketables use these to have children nodes.
 VarSocket / OpSocket : Extended classes that only accept a variable or operator- for future use.
 
-**ObjGui Socketable: **
+**ObjGui Socketable:**
 Anything that can be placed in a socket. Primarily variables and operator blocks.
 
 **ObjGui Variable:**
 //todo
+
 // Can have a starting state either random or fixed.
+
 // Variables do not have to be linked to an object and can simply hold data, and if so are called 'Discrete variables'
+
 // Variables related to a world object are 'World object variables' and are evaluated at runtime instead of preemptively.
+
 
 
 ***
@@ -68,8 +81,11 @@ This is a translation struct to perform some action on an augment.
 Allows lists of 'augment actions' to perform their action.
 Custom code is required to show this in the inspector.
 **As a stopgap, unity events can be used to call discrete functions augments for the time being without this translation layer present. The challenge is getting the augments to be selectable with a dropdown.**
+
 Has:
+
 Augment aug; // What augment to perform an action on.
+
 String action; // What action to perform. Depending on the dragged in augment, it will list the possible options here, such as 'Strike' or 'Start timer'.
 
 ***
@@ -79,24 +95,34 @@ An Augment is a workaround for having many variables and logic blocks cause worl
 A good example of this is a strike system, where incorrect behavior from any number of nodes adds a strike to a tally, and ends the sim when it is exceeded. Another example is a timer event, where a boolean is given a new state when a certain amount of time is exceeded (Baby starts crying after 90 seconds of a timer starting.)
 
 Logic blocks and variables can each trigger an augment remotely using the AugmentAction struct.
+
 Augments extend a base class that must contain:
+
 String name;
+
 List<String> AugmentOptions; //List of options that can be selected from an AugmentAction.
 
 Optional (But reccomended):
+
 List<UnityEvent> OnFail/OnSucceed/OnTrigger/OnReset; // These do the work in the unity world. For example, adding a strike increments a strike counter, or failing the strike causes the sim to evaluate to FAIL.
+
 
 
 ***
 
 
 **ObjectiveTree_RESULT struct:**
+
 The result struct contains any relevant info a node needs to return when it is evaluated. This applies to the ObjGui Base and every child can override it for custom behavior.
 
 enum STATE = Not_Evaluated | Failure | Success | Incomplete
+
 String Feedback = "String, set by node depending on the state involved. Some nodes set this to empty or none. All feedback is collated into one big feedback report- depending on what each node reports."
+
 double NumericResult = 0.0; // This is used for any node that performs math and is a data channel for variables to communicate. Currently only meant for Variables- not logic blocks. All variables must evaluate to a STATE state.
+
 // For instance, a doubleVariable object has two single variables that have numeric values- a less than/greater than is used to evaluate to Failure or Success.
+
 // Furthermore, a singleVariable object can compare directly to a constant in the inspector.
 
 
