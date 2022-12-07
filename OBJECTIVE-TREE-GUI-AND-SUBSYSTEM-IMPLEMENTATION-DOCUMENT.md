@@ -176,7 +176,7 @@ double NumericResult = 0.0; // This is used for any node that performs math and 
 Objective objects that exist in worldspace. These are detected by the Objective tree management singleton OR by the Unity Editor ObjTree GUI to recognize, register and display objects in the world that have variables. 
 These OObj Base scripts are attached to GameObjects and configured in the unity inspector; their variables and presence should be detected automatically by the Unity Editor ObjTree GUI when in the world.
 
-**OObj World: **
+**OObj World:**
 Objective objects that exist in the world from the beginning of the sim and are pivotal to the simulation- No more will be created during runtime. This applies to the outgoing cart, the patient itself, and other equipment like heart rate monitors. Variables that these objects register their variables during editor time (Either by class extension or in the Unity Inspector) and can have their variables dragged/dropped in the GUI Editor for use.
 
 World ObjectiveObject example: One outgoing cart exists in the world contains three variables that change when medication is placed on it:
