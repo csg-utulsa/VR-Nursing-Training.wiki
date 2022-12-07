@@ -161,6 +161,7 @@ Objective objects that are summoned/destroyed during runtime. Think medication o
 
 
 > Manager singleton
+
 The Manager Singleton is a singleton object intended to exist during runtime. It is given a reference to a Objective Tree to evaluate during simulation time. It repeatedly asks the tree to evaluate it's current state, either with an event or on a timer, then allows each augment, event or variable push the simulation along. When the sim is complete, the report is collated and provided to the user.
 
 
@@ -170,6 +171,7 @@ The Manager Singleton is a singleton object intended to exist during runtime. It
 
 
 > Challenges:
+
 **Discrepancies between world saves and Objective tree saves:**
 Every save of an Objective Tree links variables that exist in the world (OObj World variables) with their game objects (Unity GameObject). If a new map is loaded that does not have the same game objects, or if multiple gameObjects exist in the world with the same variable listings, how does the Objective Tree manager link them?
 **Possible answer:** Bring up a gui explaining a missing prefab, or have the user select between the two or more in worldspace with previews of each- invalidating (Removing the OObj World component) the one that is not selected.
