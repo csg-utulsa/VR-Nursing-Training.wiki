@@ -133,17 +133,19 @@ double NumericResult = 0.0; // This is used for any node that performs math and 
 
 
 > Unity primitives
-**OObj Base: **
+**OObj Base:**
 Objective objects that exist in worldspace. These are detected by the Objective tree management singleton OR by the Unity Editor ObjTree GUI to recognize, register and display objects in the world that have variables. 
 These OObj Base scripts are attached to GameObjects and configured in the unity inspector; their variables and presence should be detected automatically by the Unity Editor ObjTree GUI when in the world.
 
 **OObj World: **
 Objective objects that exist in the world from the beginning of the sim and are pivotal to the simulation- No more will be created during runtime. This applies to the outgoing cart, the patient itself, and other equipment like heart rate monitors. Variables that these objects register their variables during editor time (Either by class extension or in the Unity Inspector) and can have their variables dragged/dropped in the GUI Editor for use.
 
-> World ObjectiveObject example: One outgoing cart exists in the world contains three variables that change when medication is placed on it:
+World ObjectiveObject example: One outgoing cart exists in the world contains three variables that change when medication is placed on it:
+
 ![image](https://user-images.githubusercontent.com/56270335/206076604-7643d8e1-a772-4085-b87c-0d8bd0556cd4.png)
 
-> Finally, comparisons are made in the logical blocks to determine validity of the conditions the cart provides; if Ibuprofen is the required medication AND 1.5 of Ibuprofen is placed on it.
+Finally, comparisons are made in the logical blocks to determine validity of the conditions the cart provides; if Ibuprofen is the required medication AND 1.5 of Ibuprofen is placed on it.
+
 ![image](https://user-images.githubusercontent.com/56270335/206076706-7e5c3a3f-ed1b-4db6-a5ee-a560b31b5e29.png)
 
 
