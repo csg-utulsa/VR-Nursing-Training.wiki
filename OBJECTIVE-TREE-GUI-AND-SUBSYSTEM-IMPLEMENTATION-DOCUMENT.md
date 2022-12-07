@@ -176,16 +176,8 @@ The Manager Singleton is a singleton object intended to exist during runtime. It
 Every save of an Objective Tree links variables that exist in the world (OObj World variables) with their game objects (Unity GameObject). If a new map is loaded that does not have the same game objects, or if multiple gameObjects exist in the world with the same variable listings, how does the Objective Tree manager link them?
 **Possible answer:** Bring up a gui explaining a missing prefab, or have the user select between the two or more in worldspace with previews of each- invalidating (Removing the OObj World component) the one that is not selected.
 
+> Drag and drop
 
-> GUI
-> In-game
->> Editor
->> In-game instance
+When a drag is initiated, all nodes are given a signal to show a blank socket on dragBegin, and remove it if it's empty on dragEnd:
 
 
-
-[GUI Implementation]
-
-
-
-[Showcase of drag-drop behavior]
