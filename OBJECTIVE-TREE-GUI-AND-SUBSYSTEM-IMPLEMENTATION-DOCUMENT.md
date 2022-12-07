@@ -65,13 +65,14 @@ VarSocket / OpSocket : Extended classes that only accept a variable or operator-
 Anything that can be placed in a socket. Primarily variables and operator blocks.
 
 **ObjGui Variable:**
-//todo
 
-// Can have a starting state either random or fixed.
+Variables can contain data that's provided from either a GuiWorld
 
-// Variables do not have to be linked to an object and can simply hold data, and if so are called 'Discrete variables'
+Can have a starting state either random or fixed.
 
-// Variables related to a world object are 'World object variables' and are evaluated at runtime instead of preemptively.
+Variables do not have to be linked to an object and can simply hold data, and if so are called 'Discrete variables'
+
+Variables related to a world object are 'World object variables' and are evaluated at runtime instead of preemptively.
 
 
 
@@ -103,7 +104,9 @@ String name;
 
 List<String> AugmentOptions; //List of options that can be selected from an AugmentAction.
 
-Optional (But reccomended):
+void InvokeAction(String input) // Invoke an action specified by the string- make it also present in your AugmentOptions so it is available.
+
+Optional (But recommended):
 
 List<UnityEvent> OnFail/OnSucceed/OnTrigger/OnReset; // These do the work in the unity world. For example, adding a strike increments a strike counter, or failing the strike causes the sim to evaluate to FAIL.
 
@@ -164,6 +167,7 @@ Objective objects that are summoned/destroyed during runtime. Think medication o
 
 The Manager Singleton is a singleton object intended to exist during runtime. It is given a reference to a Objective Tree to evaluate during simulation time. It repeatedly asks the tree to evaluate it's current state, either with an event or on a timer, then allows each augment, event or variable push the simulation along. When the sim is complete, the report is collated and provided to the user.
 
+During Editor time, it scans gameobjects in the scene if they have a OObj World element, and if so, query it for it's variables and make it visible to the editor. How exactly this is done is TBD.
 
 ***
 
