@@ -40,6 +40,8 @@ bool skippable = False; // If true, a failure/non-evaluation of this node does n
 
 bool required = False; // If true, a STEP block must wait for this to succeed. Accompanied with a GUI flare to the left of it.
 
+bool canBeCompletedEarly = False; // Evaluation can be run on this node specifically before it is reached.
+
 List<AugmentAction> augmentActions; // A list of actions to perform on an augment and when.
 
 List<UnityEvent> OnSucceed; 
@@ -74,6 +76,39 @@ Variables do not have to be linked to an object and can simply hold data, and if
 
 Variables related to a world object are 'World object variables' and are evaluated at runtime instead of preemptively.
 
+***
+
+**ObjGui Operator:** 
+
+The operator block is a logical block that compares two or more sockets then returns the result.
+Each operator has one or more sockets, except for NOT, which has one.
+
+TBD: Any operator that has a child that presents a 'Can be skipped' may need to forward this skip status upward- but how far this goes isn't decided yet. Signaling to notify a STEP block of a child that can be skipped.
+
+**STEP:**
+
+The Step block is generally the root of a simulation's logic, but you can have STEP blocks inside STEP blocks for subtasks. It is the most complex logic block.
+
+During evaluation, the Steps are proceeded in numerical order; lowest to highest. The child socket of that step is evaluated, and if it is either SUCCESS, or any steps that prevent it (Incomplete/Failure) have their node marked as 'Can be skipped,' the step is marked SUCCESS, and the current step increases to the next. Each step can have it's own name triggers on being reached, like a nest of operators.
+
+Additionally, during an evaluation pass, a scan of every child can be performed to look for nodes that have their CanBeCompletedEarly boolean true- and to run an evaluation on them.
+
+
+**AND/THEN:**
+
+The AND block compares two or more nodes top to bottom. If they all evaluate to SUCCESS then the node returns SUCCESS. Otherwise it returns the state of the first non-success node. It evaluates all blocks simultaneously during an evaluation tick.
+
+There is a variation of this block called the THEN block- it only evaluates until it reaches the first non-success block, where it stops evaluating. This is similar to 'Short circuiting' in programming and prevents evaluating blocks further down the line if they aren't needed evaluated, or their triggers aren't meant to run.
+
+
+**OR:**
+
+The OR block evaluates two or more blocks and returns SUCCESS if any of the blocks evaluates to it. Otherwise it returns INCOMPLETE or FAILURE.
+
+
+**NOT:**
+
+The NOT block has only one slot, and inverts the SUCCESS or FAILURE state of whatever node is inside it. It can have a setting to 'blank out' any feedback of the node if necessary, so failure text is not passed to the parent.
 
 
 ***
