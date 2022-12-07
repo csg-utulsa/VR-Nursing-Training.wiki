@@ -5,16 +5,21 @@ Refer to the diagram here for general interoperability:
 >Class diagram
 ![unity objective frame2 drawio](https://user-images.githubusercontent.com/56270335/205755929-af2ffa01-427e-4e93-82fc-00e82fad3f01.png)
 
+***
 
 >GUI Mockup
 ![image](https://user-images.githubusercontent.com/56270335/205756177-3f6c31ed-4f64-4582-b234-98e13249c624.png)
 
 The Objective Tree is a solution to crafting objectives within the nursing sim. Logical operators and variables are used to build logical trees that can recurse and have both very diverse use cases and meaningful feedback in a report.
 
+***
+
 >Unity Objective Tree Editor GUI:
 The GUI is made using the Unity UIElements system; A base system is already installed called the **Behavior Tree** that has a sample implementation of how data is instantiated and saved, and is a jumping-off point for retooling into our own system.
 
 All data is stored as a discrete Scriptable Object that itself contains Scriptable Object instances for each class - this is exactly how the Behavior Tree works. The behavior tree has nodes with 'children' nodes, each are a Scriptable Object that has data that persists across restarts. When the tree enters runtime, it is attached to a 'Tree runner' and bound to a live representation of itself via a clone that can be manipulated and previewed in the editor.
+
+***
 
 
 **ObjGui Base: **
@@ -39,6 +44,8 @@ void GUIRefresh(); // Run this when the state of the tree changes; causes intern
 void Reset(); // Set self and all children to Unevaluated. Used during start or end of sim.
 
 
+***
+
 
 **ObjGui Socket:**
 A plain socket for holding a ObjGui Socketable. Socketables use these to have children nodes.
@@ -54,6 +61,8 @@ Anything that can be placed in a socket. Primarily variables and operator blocks
 // Variables related to a world object are 'World object variables' and are evaluated at runtime instead of preemptively.
 
 
+***
+
 **AugmentAction struct:**
 This is a translation struct to perform some action on an augment. 
 Allows lists of 'augment actions' to perform their action.
@@ -62,6 +71,8 @@ Custom code is required to show this in the inspector.
 Has:
 Augment aug; // What augment to perform an action on.
 String action; // What action to perform. Depending on the dragged in augment, it will list the possible options here, such as 'Strike' or 'Start timer'.
+
+***
 
 **Augment:**
 An Augment is a workaround for having many variables and logic blocks cause world-changing events and having stateful behavior across the entire sim.
@@ -76,6 +87,8 @@ Optional (But reccomended):
 List<UnityEvent> OnFail/OnSucceed/OnTrigger/OnReset; // These do the work in the unity world. For example, adding a strike increments a strike counter, or failing the strike causes the sim to evaluate to FAIL.
 
 
+***
+
 
 **ObjectiveTree_RESULT struct:**
 The result struct contains any relevant info a node needs to return when it is evaluated. This applies to the ObjGui Base and every child can override it for custom behavior.
@@ -86,6 +99,10 @@ double NumericResult = 0.0; // This is used for any node that performs math and 
 // For instance, a doubleVariable object has two single variables that have numeric values- a less than/greater than is used to evaluate to Failure or Success.
 // Furthermore, a singleVariable object can compare directly to a constant in the inspector.
 
+
+***
+
+***
 
 
 > Unity primitives
@@ -98,6 +115,7 @@ Objective objects that exist in the world from the beginning of the sim and are 
 
 > World ObjectiveObject example: One outgoing cart exists in the world contains three variables that change when medication is placed on it:
 ![image](https://user-images.githubusercontent.com/56270335/206076604-7643d8e1-a772-4085-b87c-0d8bd0556cd4.png)
+
 > Finally, comparisons are made in the logical blocks to determine validity of the conditions the cart provides; if Ibuprofen is the required medication AND 1.5 of Ibuprofen is placed on it.
 ![image](https://user-images.githubusercontent.com/56270335/206076706-7e5c3a3f-ed1b-4db6-a5ee-a560b31b5e29.png)
 
@@ -107,12 +125,18 @@ Objective objects that are summoned/destroyed during runtime. Think medication o
 
 
 
+***
+
 
 
 
 > Manager singleton
 The Manager Singleton is a singleton object intended to exist during runtime. It is given a reference to a Objective Tree to evaluate during simulation time. It repeatedly asks the tree to evaluate it's current state, either with an event or on a timer, then allows each augment, event or variable push the simulation along. When the sim is complete, the report is collated and provided to the user.
 
+
+***
+
+***
 
 
 > Challenges:
