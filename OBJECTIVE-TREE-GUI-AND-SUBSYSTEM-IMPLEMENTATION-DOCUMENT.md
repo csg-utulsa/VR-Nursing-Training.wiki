@@ -15,6 +15,7 @@ The Objective Tree is a solution to crafting objectives within the nursing sim. 
 ***
 
 >Unity Objective Tree Editor GUI:
+
 The GUI is made using the Unity UIElements system; A base system is already installed called the **Behavior Tree** that has a sample implementation of how data is instantiated and saved, and is a jumping-off point for retooling into our own system.
 
 All data is stored as a discrete Scriptable Object that itself contains Scriptable Object instances for each class - this is exactly how the Behavior Tree works. The behavior tree has nodes with 'children' nodes, each are a Scriptable Object that has data that persists across restarts. When the tree enters runtime, it is attached to a 'Tree runner' and bound to a live representation of itself via a clone that can be manipulated and previewed in the editor.
