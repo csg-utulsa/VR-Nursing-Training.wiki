@@ -180,4 +180,5 @@ Every save of an Objective Tree links variables that exist in the world (OObj Wo
 
 When a drag is initiated, all nodes are given a signal to show a blank socket on dragBegin, and remove it if it's empty on dragEnd:
 
+![image](https://user-images.githubusercontent.com/56270335/206083863-6e111422-f1c8-4929-afa1-f967fefe3db3.png)
 
