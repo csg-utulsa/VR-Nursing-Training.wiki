@@ -1,4 +1,4 @@
-IN PROGRESS - Draft 12.5.2022
+IN PROGRESS - Draft 12.6.2022
 
 Refer to the diagram here for general interoperability: 
 
@@ -11,13 +11,13 @@ Refer to the diagram here for general interoperability:
 
 The Objective Tree is a solution to crafting objectives within the nursing sim. Logical operators and variables are used to build logical trees that can recurse and have both very diverse use cases and meaningful feedback in a report.
 
-Unity Objective Tree Editor GUI:
+>Unity Objective Tree Editor GUI:
 The GUI is made using the Unity UIElements system; A base system is already installed called the **Behavior Tree** that has a sample implementation of how data is instantiated and saved, and is a jumping-off point for retooling into our own system.
 
-All data is stored as a discrete Scriptable Object - this is exactly how the Behavior Tree works. The behavior tree has nodes with 'children' nodes, each are a Scriptable Object that has data that persists across restarts. When the tree enters runtime, it is attached to a 'Tree runner' and bound to a live representation of itself via a clone that can be manipulated and previewed in the editor.
+All data is stored as a discrete Scriptable Object that itself contains Scriptable Object instances for each class - this is exactly how the Behavior Tree works. The behavior tree has nodes with 'children' nodes, each are a Scriptable Object that has data that persists across restarts. When the tree enters runtime, it is attached to a 'Tree runner' and bound to a live representation of itself via a clone that can be manipulated and previewed in the editor.
 
 
-ObjGui Base: 
+**ObjGui Base: **
 Base class that all objective tree data extends from.
 Has:
 ObjectiveTree_RESULT struct // Allows parents to look at the result of a child in a node-agnostic way.
@@ -26,23 +26,58 @@ int ChildrenComplete // How many children are considered 'complete'
 int ChildrenFailed // How many children are considered 'failed'
 List<String> Feedback // Lines of feedback from each node, in top to bottom order. Recursively populated by combining many lists.
 
-ObjGui Socket:
+bool skippable = False; // If true, a failure/non-evaluation of this node does not mean a STEP block must wait for it.
+bool required = False; // If true, a STEP block must wait for this to succeed. Accompanied with a GUI flare to the left of it.
+List<AugmentAction> augmentActions; // A list of actions to perform on an augment and when.
+
+List<UnityEvent> OnSucceed; 
+List<UnityEvent> OnFail; // These lists run unity behaviors when states are evaluated to one of these states.
+
+Functions:
+ObjectiveTree_RESULT evaluate(); // Evaluate the state of itself, or it's children. Logic blocks perform their logic on their children. Variables return their result.
+void GUIRefresh(); // Run this when the state of the tree changes; causes internal lists to refresh and rebuild themselves.
+void Reset(); // Set self and all children to Unevaluated. Used during start or end of sim.
+
+
+
+**ObjGui Socket:**
 A plain socket for holding a ObjGui Socketable. Socketables use these to have children nodes.
 VarSocket / OpSocket : Extended classes that only accept a variable or operator- for future use.
 
-ObjGui Socketable: 
+**ObjGui Socketable: **
 Anything that can be placed in a socket. Primarily variables and operator blocks.
 
-ObjGui Variable:
+**ObjGui Variable:**
 //todo
 // Can have a starting state either random or fixed.
 // Variables do not have to be linked to an object and can simply hold data, and if so are called 'Discrete variables'
 // Variables related to a world object are 'World object variables' and are evaluated at runtime instead of preemptively.
 
 
+**AugmentAction struct:**
+This is a translation struct to perform some action on an augment. 
+Allows lists of 'augment actions' to perform their action.
+Custom code is required to show this in the inspector.
+**As a stopgap, unity events can be used to call discrete functions augments for the time being without this translation layer present. The challenge is getting the augments to be selectable with a dropdown.**
+Has:
+Augment aug; // What augment to perform an action on.
+String action; // What action to perform. Depending on the dragged in augment, it will list the possible options here, such as 'Strike' or 'Start timer'.
+
+**Augment:**
+An Augment is a workaround for having many variables and logic blocks cause world-changing events and having stateful behavior across the entire sim.
+A good example of this is a strike system, where incorrect behavior from any number of nodes adds a strike to a tally, and ends the sim when it is exceeded. Another example is a timer event, where a boolean is given a new state when a certain amount of time is exceeded (Baby starts crying after 90 seconds of a timer starting.)
+
+Logic blocks and variables can each trigger an augment remotely using the AugmentAction struct.
+Augments extend a base class that must contain:
+String name;
+List<String> AugmentOptions; //List of options that can be selected from an AugmentAction.
+
+Optional (But reccomended):
+List<UnityEvent> OnFail/OnSucceed/OnTrigger/OnReset; // These do the work in the unity world. For example, adding a strike increments a strike counter, or failing the strike causes the sim to evaluate to FAIL.
 
 
-ObjectiveTree_RESULT struct:
+
+**ObjectiveTree_RESULT struct:**
 The result struct contains any relevant info a node needs to return when it is evaluated. This applies to the ObjGui Base and every child can override it for custom behavior.
 
 enum STATE = Not_Evaluated | Failure | Success | Incomplete
@@ -54,14 +89,20 @@ double NumericResult = 0.0; // This is used for any node that performs math and 
 
 
 > Unity primitives
-OObj Base: 
+**OObj Base: **
 Objective objects that exist in worldspace. These are detected by the Objective tree management singleton OR by the Unity Editor ObjTree GUI to recognize, register and display objects in the world that have variables. 
 These OObj Base scripts are attached to GameObjects and configured in the unity inspector; their variables and presence should be detected automatically by the Unity Editor ObjTree GUI when in the world.
 
-OObj World: 
+**OObj World: **
 Objective objects that exist in the world from the beginning of the sim and are pivotal to the simulation- No more will be created during runtime. This applies to the outgoing cart, the patient itself, and other equipment like heart rate monitors. Variables that these objects register their variables during editor time (Either by class extension or in the Unity Inspector) and can have their variables dragged/dropped in the GUI Editor for use.
 
-OObj Instance:
+> World ObjectiveObject example: One outgoing cart exists in the world contains three variables that change when medication is placed on it:
+![image](https://user-images.githubusercontent.com/56270335/206076604-7643d8e1-a772-4085-b87c-0d8bd0556cd4.png)
+> Finally, comparisons are made in the logical blocks to determine validity of the conditions the cart provides; if Ibuprofen is the required medication AND 1.5 of Ibuprofen is placed on it.
+![image](https://user-images.githubusercontent.com/56270335/206076706-7e5c3a3f-ed1b-4db6-a5ee-a560b31b5e29.png)
+
+
+**OObj Instance:**
 Objective objects that are summoned/destroyed during runtime. Think medication or temporary objects. They exist to give information to OObj World objects via some context, and as such, aren't planned to be revealed in the editor the same way OObj World objects are. OObj World objects however, can detect the presence of these and update their own variables accordingly (Like putting 3 pills on the cart, or placing medication on a patient.)
 
 
@@ -70,6 +111,15 @@ Objective objects that are summoned/destroyed during runtime. Think medication o
 
 
 > Manager singleton
+The Manager Singleton is a singleton object intended to exist during runtime. It is given a reference to a Objective Tree to evaluate during simulation time. It repeatedly asks the tree to evaluate it's current state, either with an event or on a timer, then allows each augment, event or variable push the simulation along. When the sim is complete, the report is collated and provided to the user.
+
+
+
+> Challenges:
+**Discrepancies between world saves and Objective tree saves:**
+Every save of an Objective Tree links variables that exist in the world (OObj World variables) with their game objects (Unity GameObject). If a new map is loaded that does not have the same game objects, or if multiple gameObjects exist in the world with the same variable listings, how does the Objective Tree manager link them?
+**Possible answer:** Bring up a gui explaining a missing prefab, or have the user select between the two or more in worldspace with previews of each- invalidating (Removing the OObj World component) the one that is not selected.
+
 
 > GUI
 > In-game
