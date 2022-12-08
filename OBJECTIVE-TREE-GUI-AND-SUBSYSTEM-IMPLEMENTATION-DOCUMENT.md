@@ -1,4 +1,4 @@
-IN PROGRESS - Draft 12.6.2022
+IN PROGRESS - 12.7.2022
 
 Refer to the diagram here for general interoperability: 
 
@@ -25,7 +25,9 @@ All data is stored as a discrete Scriptable Object that itself contains Scriptab
 
 **ObjGui Base:**
 Base class that all objective tree data extends from.
+
 Has:
+
 ObjectiveTree_RESULT struct // Allows parents to look at the result of a child in a node-agnostic way.
 
 int childNodes // How many children this node has (Sum all children childNodes recursively)
