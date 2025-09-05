@@ -1,4 +1,4 @@
-(WIP) This page will show a list of scripts in each namespace, check [TBA] for info on each script
+(WIP) This page will show a list of scripts in each namespace, check SCRIPT OVERVIEWS for info on each script
 
 UTulsa<br>
 {<br>
