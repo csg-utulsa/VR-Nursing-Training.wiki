@@ -12,5 +12,9 @@ UTulsa<br>
     {<br>
       (InputManager)<br>
     }<br>
+    Input
+      {
+        (PlayerInputKeyboard)
+      }
   }<br>
 }
