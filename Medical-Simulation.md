@@ -25,7 +25,7 @@
 
  * Oral – choose number of pills and cut if necessary 
 
- * Patch – choose the correct size 
+ * Patch – take out of box and sign
 
 ![Meds Room](https://github.com/csg-utulsa/VR-Nursing-Training/blob/main/doc-imgs/med-room-1.jpg)
 ![Meds Room](https://github.com/csg-utulsa/VR-Nursing-Training/blob/main/doc-imgs/med-room-2.jpg)
@@ -66,23 +66,7 @@ Pre-med procedure one of the three will be preformed
  
 ## Part 4 
 
-This will differ between the VR and the computer simulation 
-
-**VR simulation **
-
-Click on patient to ask if they want to be informed of the side effects – High chance yes is chosen 
-
-* If patient says yes, a drop-down box will appear with three different pre-made responses. The player will choose one 
-
-* If patient says no, proceed to next step 
-
-**Computer Simulation  **
-
-Click on patient to ask if they want to be informed of the side effects – High chance yes is chosen 
-
-* If patient says yes, a box will appear for the player to type their response.  
-
-* If patient says no, move on to next step 
+Interact with patient and discuss side effects using STT-TTS system implemented by Daniel.
 
 ---
 
