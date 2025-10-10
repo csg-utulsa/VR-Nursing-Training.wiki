@@ -20,6 +20,16 @@ UI: Contains any UI elements that need storage outside each scene hierarchy.
 
 Managers: Contains manager objects that need to be placed in various different scenes.
 
+-SCENE HIERARCHY FOLDERS-
+
+This project requires a special version of hierarchy folders written by Professor Akram and importable from https://github.com/ProfessorAkram/SimpleUnityHierarchyFolder.git. Hierarchy folders should be named in ALL CAPS and colors should be assigned according to the contents:
+
+CAMERA/XR: Silver (contains the main camera and/or any XR player components)
+LIGHTING: Yellow (contains all lights in the scene)
+ENVIRONMENT: Green (contains the objects that make up the environment in the level)
+INTERACTABLES: Red (contains objects the player can interact with)
+UI: Blue (contains all UI elements)
+
 -UNREAL ENGINE FILE NAME CONVENTIONS-
 
 To be written later
