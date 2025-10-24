@@ -34,6 +34,8 @@ INTERACTABLES: Red (contains objects the player can interact with)
 
 UI: Blue (contains all UI elements)
 
+MANAGERS: ORANGE
+
 -UNREAL ENGINE FILE NAME CONVENTIONS-
 
 To be written later
