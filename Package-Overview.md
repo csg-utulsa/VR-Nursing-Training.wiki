@@ -7,7 +7,8 @@ XR Interaction Toolkit
 XR Legacy Input Helpers
 XR Plugin Management
 Starter Assets - FirstPerson
-Hierarchy
+Hierarchy Folders
+TTS (https://huggingface.co/unity/inference-engine-jets-text-to-speech)
 
 While there are other packages in the project, most are built in and not relevant.
 
@@ -20,3 +21,7 @@ All objects meant for the player to pick up must have the following Components: 
 
 # **How the Keyboard Player Interacts**
 The Keyboard Player works by having a large invisible collider object in front of it, with the Camera as its parent, which can pick up items with its XR Direct Interactor component.
+
+# **Setting Up TTS**
+
+Important note: The RunningJets script had a change made to it for it to run on Windows. On line 73, it originally had a line that read: "string[] words = phonemeAsset.text.Split("\r\n");", which we changed to "string[] words = phonemeAsset.text.Split("\n");". Removing the "\r" allowed the program to read properly.
