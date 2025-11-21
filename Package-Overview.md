@@ -35,7 +35,7 @@ Important note: The RunningJets script had a change made to it for it to run on 
 
 # **Setting Up STT**
 
-Our API key is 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 please don't lose it. We got it with Hugging Face with a profile owned by Daniel Germond.
+We got our API Key with Hugging Face with a profile owned by Daniel Germond and he cannot give it out without getting the key removed so please do not mess with the program keys without having a backup plan.
 
 # **Setting UP AI Chatbot**
 
