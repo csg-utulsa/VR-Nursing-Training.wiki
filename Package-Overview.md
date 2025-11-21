@@ -27,4 +27,4 @@ The Keyboard Player works by having a large invisible collider object in front o
 Important note: The RunningJets script had a change made to it for it to run on Windows. On line 73, it originally had a line that read: "string[] words = phonemeAsset.text.Split("\r\n");", which we changed to "string[] words = phonemeAsset.text.Split("\n");". Removing the "\r" allowed the program to read properly.
 
 # **Setting Up STT**
-Our API key is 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 please don't lose it
+Our API key is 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 please don't lose it. We got it with Hugging Face with a profile owned by Daniel Germond.
