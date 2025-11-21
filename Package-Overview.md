@@ -1,13 +1,13 @@
 This page is on the packages used, how we implemented them, and how they work together.
 
 # **Packages**
-XR Core Utilities
-XR Hands
-XR Interaction Toolkit
-XR Legacy Input Helpers
-XR Plugin Management
-Starter Assets - FirstPerson
-Hierarchy Folders
+XR Core Utilities\n
+XR Hands\n
+XR Interaction Toolkit\n
+XR Legacy Input Helpers\n
+XR Plugin Management\n
+Starter Assets - FirstPerson\n
+Hierarchy Folders\n
 TTS (https://huggingface.co/unity/inference-engine-jets-text-to-speech)
 
 While there are other packages in the project, most are built in and not relevant.
