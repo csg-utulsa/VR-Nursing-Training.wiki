@@ -1,6 +1,6 @@
 This page is on the packages used, how we implemented them, and how they work together.
 
-# **Packages**:
+# **Packages**
 XR Core Utilities
 XR Hands
 XR Interaction Toolkit
